@@ -1,0 +1,94 @@
+<!-- Landing Page - Material Design Hero Section -->
+<div class="landing-container">
+  
+  <!-- Hero Section -->
+  <section class="hero-section" @fadeInUp>
+    <div class="hero-content">
+      <!-- Main Headline -->
+      <div class="hero-text">
+        <h1 class="hero-title">
+          <span class="gradient-text">Universal</span><br>
+          <span>Understanding</span><br>
+          <span class="gradient-text">Assistant</span>
+        </h1>
+        
+        <p class="hero-subtitle">
+          Making complex information easy to understand.<br>
+          Transform any document into clear, simple explanations with AI.
+        </p>
+      </div>
+
+      <!-- CTA Button -->
+      <div class="hero-actions">
+        <button 
+          class="cta-button primary-btn"
+          (click)="startSimplifying()">
+          <span class="btn-icon">🚀</span>
+          Start Simplifying
+        </button>
+        
+        <p class="cta-subtitle">No signup required • Powered by Google Gemini</p>
+      </div>
+    </div>
+
+    <!-- Hero Illustration -->
+    <div class="hero-illustration">
+      <div class="floating-card">
+        <span class="illustration-icon">🧠</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section" @staggerCards>
+    <div class="section-header">
+      <h2>What Can UUA Simplify?</h2>
+      <p>Transform complex documents into clear, understandable explanations</p>
+    </div>
+    
+    <div class="features-grid">
+      <div *ngFor="let useCase of useCases" class="feature-card glass-card">
+        <div class="card-content">
+          <div class="feature-icon">{{ useCase.icon }}</div>
+          <h3>{{ useCase.title }}</h3>
+          <p>{{ useCase.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="how-it-works-section">
+    <div class="section-header">
+      <h2>How It Works</h2>
+      <p>Simple steps to get clear explanations</p>
+    </div>
+    
+    <div class="steps-container">
+      <div class="step-card" *ngFor="let step of steps; let i = index">
+        <div class="step-number">{{ i + 1 }}</div>
+        <div class="step-content">
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </div>
+        <span class="step-icon">{{ getStepIcon(step.icon) }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Language Support Section -->
+  <section class="languages-section">
+    <div class="section-header">
+      <h2>Multi-Language Support</h2>
+      <p>Get explanations in your preferred language</p>
+    </div>
+    
+    <div class="languages-grid">
+      <div *ngFor="let lang of languages" class="language-chip">
+        <span class="language-flag">{{ lang.flag }}</span>
+        <span class="language-name">{{ lang.name }}</span>
+      </div>
+    </div>
+  </section>
+
+</div>

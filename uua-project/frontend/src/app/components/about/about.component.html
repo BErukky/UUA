@@ -1,0 +1,229 @@
+<!-- About Page - Comprehensive UUA Guide -->
+<div class="about-container" @fadeIn>
+  
+  <!-- Header Section -->
+  <div class="about-header">
+    <div class="header-content">
+      <div class="logo-section">
+        <div class="about-logo">
+          <span class="logo-icon">🧠</span>
+        </div>
+        <h1 class="about-title">About <span class="gradient-text">UUA</span></h1>
+        <p class="about-subtitle">Universal Understanding Assistant</p>
+      </div>
+      
+      <div class="header-actions">
+        <button class="primary-btn cta-btn" (click)="startUsingApp()">
+          <span class="btn-icon">🚀</span>
+          Start Using UUA
+        </button>
+        <button class="secondary-btn" (click)="goHome()">
+          <span class="btn-icon">🏠</span>
+          Back to Home
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- What is UUA Section -->
+  <section class="intro-section">
+    <div class="section-content">
+      <h2 class="section-title">What is UUA?</h2>
+      <div class="intro-text">
+        <p>
+          Universal Understanding Assistant (UUA) is an AI-powered web application that transforms complex documents 
+          and text into clear, easy-to-understand explanations. Whether you're dealing with legal contracts, 
+          medical reports, technical documentation, or academic papers, UUA breaks down complicated information 
+          into language that matches your background level.
+        </p>
+        <p>
+          Powered by Google Gemini AI, UUA provides personalized explanations in multiple languages, making 
+          complex information accessible to everyone, regardless of their expertise level.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Features Section -->
+  <section class="features-section">
+    <div class="section-content">
+      <h2 class="section-title">Key Features</h2>
+      <div class="features-grid">
+        <div *ngFor="let feature of features" class="feature-card glass-card">
+          <div class="feature-icon">{{ feature.icon }}</div>
+          <h3 class="feature-title">{{ feature.title }}</h3>
+          <p class="feature-description">{{ feature.description }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to Use Section -->
+  <section class="usage-section">
+    <div class="section-content">
+      <h2 class="section-title">How to Use UUA</h2>
+      <p class="section-subtitle">Follow these simple steps to get the most out of UUA</p>
+      
+      <div class="usage-steps">
+        <div *ngFor="let step of usageSteps" class="step-card">
+          <div class="step-header">
+            <div class="step-number">{{ step.step }}</div>
+            <div class="step-info">
+              <h3 class="step-title">{{ step.title }}</h3>
+              <p class="step-description">{{ step.description }}</p>
+            </div>
+          </div>
+          
+          <div class="step-details">
+            <ul class="details-list">
+              <li *ngFor="let detail of step.details" class="detail-item">
+                <span class="detail-icon">✓</span>
+                {{ detail }}
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Requirements Section -->
+  <section class="requirements-section">
+    <div class="section-content">
+      <h2 class="section-title">Requirements & Best Practices</h2>
+      <p class="section-subtitle">What you need to know for optimal results</p>
+      
+      <div class="requirements-grid">
+        <div *ngFor="let req of requirements" class="requirement-card glass-card">
+          <h3 class="requirement-title">
+            <span class="title-icon">📋</span>
+            {{ req.category }}
+          </h3>
+          <ul class="requirement-list">
+            <li *ngFor="let item of req.items" class="requirement-item">
+              <span class="item-icon">•</span>
+              {{ item }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Getting Started Section -->
+  <section class="getting-started-section">
+    <div class="section-content">
+      <h2 class="section-title">Getting Started</h2>
+      
+      <div class="getting-started-content">
+        <div class="quick-start">
+          <h3 class="quick-start-title">
+            <span class="title-icon">⚡</span>
+            Quick Start Guide
+          </h3>
+          <ol class="quick-start-list">
+            <li>Navigate to the <strong>Workspace</strong> from the main menu</li>
+            <li>Try one of the <strong>sample texts</strong> to see UUA in action</li>
+            <li>Select your <strong>background level</strong> (Beginner recommended for first use)</li>
+            <li>Choose your preferred <strong>language</strong></li>
+            <li>Click <strong>"Simplify with AI"</strong> and wait for results</li>
+            <li>Use the <strong>copy button</strong> to save your simplified explanation</li>
+          </ol>
+        </div>
+
+        <div class="tips-section">
+          <h3 class="tips-title">
+            <span class="title-icon">💡</span>
+            Pro Tips
+          </h3>
+          <div class="tips-grid">
+            <div class="tip-card">
+              <span class="tip-icon">🎯</span>
+              <p><strong>Choose the right level:</strong> Start with Beginner if unsure, you can always try again with a different level</p>
+            </div>
+            <div class="tip-card">
+              <span class="tip-icon">📝</span>
+              <p><strong>Use sample texts:</strong> Try our pre-loaded examples to understand how UUA works before using your own text</p>
+            </div>
+            <div class="tip-card">
+              <span class="tip-icon">🔄</span>
+              <p><strong>Experiment with settings:</strong> The same text can be explained differently based on your level and language choice</p>
+            </div>
+            <div class="tip-card">
+              <span class="tip-icon">📋</span>
+              <p><strong>Save your results:</strong> Use the copy button to save explanations for future reference</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Support Section -->
+  <section class="support-section">
+    <div class="section-content">
+      <h2 class="section-title">Need Help?</h2>
+      
+      <div class="support-content">
+        <div class="support-card glass-card">
+          <h3 class="support-title">
+            <span class="support-icon">❓</span>
+            Common Issues
+          </h3>
+          <div class="support-items">
+            <div class="support-item">
+              <strong>Text too short:</strong> Make sure your text has at least 10 characters for meaningful analysis
+            </div>
+            <div class="support-item">
+              <strong>Processing takes long:</strong> Complex texts may take a few seconds to process, please be patient
+            </div>
+            <div class="support-item">
+              <strong>Unexpected results:</strong> Try adjusting your background level or breaking long texts into smaller sections
+            </div>
+          </div>
+        </div>
+
+        <div class="support-card glass-card">
+          <h3 class="support-title">
+            <span class="support-icon">🔧</span>
+            Technical Requirements
+          </h3>
+          <div class="support-items">
+            <div class="support-item">
+              <strong>Browser:</strong> Chrome, Firefox, Safari, or Edge (latest versions)
+            </div>
+            <div class="support-item">
+              <strong>Connection:</strong> Stable internet connection required for AI processing
+            </div>
+            <div class="support-item">
+              <strong>JavaScript:</strong> Must be enabled for the app to function properly
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta-section">
+    <div class="section-content">
+      <div class="cta-content">
+        <h2 class="cta-title">Ready to Simplify Complex Text?</h2>
+        <p class="cta-description">
+          Start using UUA today and transform any complex document into clear, understandable explanations
+        </p>
+        <div class="cta-buttons">
+          <button class="primary-btn large-btn" (click)="startUsingApp()">
+            <span class="btn-icon">🚀</span>
+            Start Using UUA Now
+          </button>
+          <button class="secondary-btn large-btn" (click)="goHome()">
+            <span class="btn-icon">🏠</span>
+            Back to Home
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
