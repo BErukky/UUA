@@ -50,8 +50,8 @@ interface SimplificationResult {
                 <span class="btn-icon">📁</span>
                 Upload Document
               </button>
-              <input #fileInput type="file" hidden (change)="onFileSelected($event)" accept=".txt,.pdf,.docx">
-              <span class="upload-note">PDF, DOCX, TXT (Coming Soon)</span>
+              <input #fileInput type="file" hidden (change)="onFileSelected($event)" accept=".txt,.pdf,.docx,.mp3,.wav,.m4a">
+              <span class="upload-note">PDF, DOCX, TXT, MP3, WAV, M4A</span>
             </div>
 
             <div class="divider">
@@ -250,11 +250,45 @@ export class WorkspaceComponent {
 
   constructor(private uuaApi: UuaApiService) {}
 
-  onFileSelected(event: Event): void {
+  async onFileSelected(event: Event): Promise<void> {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files[0]) {
-      this.error.set('File upload feature coming soon! Please paste text directly for now.');
-      input.value = '';
+      const file = input.files[0];
+      
+      // Validate file size (25MB limit)
+      if (file.size > 25 * 1024 * 1024) {
+        this.showError('File size must be less than 25MB');
+        input.value = '';
+        return;
+      }
+
+      this.isLoading.set(true);
+      this.error.set(null);
+      this.result.set(null);
+
+      try {
+        const response = await this.uuaApi.uploadFile(
+          file,
+          this.selectedLevel(),
+          this.selectedLanguage()
+        );
+
+        // Convert file upload response to match SimplificationResult interface
+        this.result.set({
+          originalText: `File: ${response.data.fileName} (${response.data.extractedTextLength} characters)`,
+          simplifiedText: response.data.simplifiedText,
+          level: response.data.level,
+          language: response.data.language,
+          timestamp: response.data.timestamp
+        });
+        
+      } catch (error: any) {
+        console.error('File upload error:', error);
+        this.showError(error.message || 'Failed to process file. Please try again.');
+      } finally {
+        this.isLoading.set(false);
+        input.value = '';
+      }
     }
   }
 

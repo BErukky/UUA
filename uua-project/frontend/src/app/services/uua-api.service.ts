@@ -21,6 +21,18 @@ interface SimplificationData {
   timestamp: string;
 }
 
+interface FileUploadData {
+  fileName: string;
+  fileType: string;
+  fileSize: number;
+  extractedTextLength: number;
+  chunksProcessed: number;
+  level: string;
+  language: string;
+  simplifiedText: string;
+  timestamp: string;
+}
+
 interface Language {
   code: string;
   name: string;
@@ -118,6 +130,44 @@ export class UuaApiService {
           { code: 'yo', name: 'Yoruba', flag: '🇳🇬' }
         ]
       };
+    }
+  }
+
+  /**
+   * Upload and process file
+   * @param file - File to upload
+   * @param level - User's background level
+   * @param language - Target language code
+   * @returns Promise with processed file data
+   */
+  async uploadFile(file: File, level: string, language: string): Promise<ApiResponse<FileUploadData>> {
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('level', level);
+      formData.append('language', language);
+
+      const response = await fetch(`${this.baseUrl}/upload`, {
+        method: 'POST',
+        body: formData
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || data.error || 'Failed to process file');
+      }
+
+      return data;
+
+    } catch (error: any) {
+      console.error('File Upload Error:', error);
+      
+      if (error.name === 'TypeError' && error.message.includes('fetch')) {
+        throw new Error('Unable to connect to server. Please make sure the backend is running.');
+      }
+      
+      throw error;
     }
   }
 

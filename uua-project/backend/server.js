@@ -24,9 +24,11 @@ app.use(express.urlencoded({ extended: true }));
 
 // Import routes
 const simplifyRoutes = require('./routes/simplify');
+const fileUploadRoutes = require('./routes/fileUpload');
 
 // API Routes
 app.use('/api', simplifyRoutes);
+app.use('/api', fileUploadRoutes);
 
 // Health check endpoint
 app.get('/health', (req, res) => {

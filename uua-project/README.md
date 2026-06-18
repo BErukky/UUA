@@ -8,7 +8,7 @@ A hackathon project that transforms complex documents into clear, simple explana
 - **Background Level Adaptation**: Beginner, Intermediate, or Expert explanations
 - **Multi-Language Support**: English, Spanish, French, and Yoruba
 - **Clean UI/UX**: Professional design with TailwindCSS and Angular Material
-- **File Upload Support**: (Coming soon) PDF, DOCX, TXT files
+- **File Upload Support**: PDF, DOCX, TXT, MP3, WAV, M4A files
 - **Real-time Processing**: Fast API responses with loading states
 
 ## 🛠 Tech Stack
@@ -23,6 +23,8 @@ A hackathon project that transforms complex documents into clear, simple explana
 **Backend:**
 - Node.js with Express
 - Google Gemini API integration
+- Google Cloud Speech-to-Text for audio files
+- File processing (pdf-parse, mammoth)
 - CORS enabled for frontend communication
 - Environment-based configuration
 
@@ -32,6 +34,7 @@ A hackathon project that transforms complex documents into clear, simple explana
 - Node.js 18+ installed
 - npm or yarn package manager
 - Google Gemini API key (get from [Google AI Studio](https://makersuite.google.com/))
+- Google Cloud service account key (for audio transcription)
 
 ### Backend Setup
 
@@ -50,10 +53,11 @@ npm install
 cp .env.example .env
 ```
 
-4. Edit `.env` file and add your Gemini API key:
+4. Edit `.env` file and add your API keys:
 ```env
 GEMINI_API_KEY=your_actual_gemini_api_key_here
-GEMINI_API_URL=https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent
+GEMINI_API_URL=https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent
+GOOGLE_APPLICATION_CREDENTIALS=path/to/your/service-account-key.json
 PORT=3001
 NODE_ENV=development
 FRONTEND_URL=http://localhost:4200
@@ -89,7 +93,9 @@ Frontend will run on `http://localhost:4200`
 
 1. **Landing Page**: Visit `http://localhost:4200` to see the welcome page
 2. **Workspace**: Click "Start Simplifying" or go to `/workspace`
-3. **Input Text**: Paste complex text or use sample texts
+3. **Input Options**: 
+   - Upload files (PDF, DOCX, TXT, MP3, WAV, M4A)
+   - Paste complex text or use sample texts
 4. **Select Level**: Choose your background level (Beginner/Intermediate/Expert)
 5. **Choose Language**: Select your preferred explanation language
 6. **Get Results**: Click "Simplify with AI" to get your explanation
@@ -117,6 +123,8 @@ uua-project/
 ### API Endpoints
 
 - `POST /api/simplify` - Simplify text with AI
+- `POST /api/upload` - Upload and process files
+- `GET /api/supported-formats` - Get supported file formats
 - `GET /api/languages` - Get supported languages
 - `GET /health` - Backend health check
 
@@ -140,14 +148,16 @@ uua-project/
 
 ## 📝 TODO / Future Enhancements
 
-- [ ] Implement actual Gemini API integration (currently using mock data)
-- [ ] Add file upload functionality (PDF, DOCX parsing)
+- [x] Implement actual Gemini API integration
+- [x] Add file upload functionality (PDF, DOCX, TXT, MP3, WAV, M4A)
 - [ ] Implement dark mode toggle
 - [ ] Add user authentication with Google OAuth
 - [ ] Save/export simplified explanations
 - [ ] Add more languages
 - [ ] Implement caching for repeated requests
 - [ ] Add analytics and usage tracking
+- [ ] Add batch file processing
+- [ ] Implement file preview before processing
 
 ## 🎨 Hackathon Demo
 

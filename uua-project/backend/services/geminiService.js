@@ -31,7 +31,7 @@ async function simplifyText(text, level, language) {
  */
 async function callGeminiAPI(text, level, language) {
   try {
-    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`;
+    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash-latest:generateContent?key=${process.env.GEMINI_API_KEY}`;
     
     const prompt = buildPrompt(text, level, language);
     
